@@ -1,0 +1,43 @@
+POST: http://localhost:8082/api/v1/products
+
+body:
+{
+  "title": "iPhone 16",
+  "description": "Apple smartphone with 128GB storage",
+  "price": 79999.00,
+  "quantity": 10,
+  "imageUrl": "https://example.com/iphone16.jpg",
+  "rating": 4.8,
+  "categoryId": 1
+}
+
+response:
+{
+    "title": "iPhone 16",
+    "description": "Apple smartphone with 128GB storage",
+    "price": 79999.0,
+    "quantity": 10,
+    "imageUrl": "https://example.com/iphone16.jpg",
+    "rating": 4.8,
+    "category": {
+        "name": "Electronics",
+        "id": 1
+    },
+    "id": 1
+}
+
+console:Hibernate: 
+    select
+        c1_0.id,
+        c1_0.name 
+    from
+        categories c1_0 
+    where
+        c1_0.id=?
+Hibernate: 
+    insert 
+    into
+        product
+        (category_id, description, image_url, price, quantity, rating, title) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
