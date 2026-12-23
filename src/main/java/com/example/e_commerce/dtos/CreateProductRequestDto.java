@@ -18,7 +18,7 @@ public class CreateProductRequestDto {
     private int quantity;
     private String imageUrl;
     private double rating;
-    private Long categoryId;
+
 
 
 }

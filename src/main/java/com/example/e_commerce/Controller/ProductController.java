@@ -1,6 +1,7 @@
 package com.example.e_commerce.Controller;
 
 import com.example.e_commerce.dtos.CreateProductRequestDto;
+import com.example.e_commerce.dtos.GetProductResponseDto;
 import com.example.e_commerce.schema.Product;
 import com.example.e_commerce.service.ProductService;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +19,8 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAllProducts() {
-        List<Product> allProducts = productService.getAllProducts();
+    public ResponseEntity<List<GetProductResponseDto>> getAllProducts() {
+        List<GetProductResponseDto> allProducts = productService.getAllProducts();
         return new ResponseEntity<>(allProducts, HttpStatus.OK);
     }
 
