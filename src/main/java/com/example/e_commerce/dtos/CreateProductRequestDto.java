@@ -1,5 +1,6 @@
 package com.example.e_commerce.dtos;
 
+import com.example.e_commerce.schema.Category;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,5 +18,7 @@ public class CreateProductRequestDto {
     private int quantity;
     private String imageUrl;
     private double rating;
-    private String category;
+    private Long categoryId;
+
+
 }

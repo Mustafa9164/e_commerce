@@ -1,0 +1,33 @@
+package com.example.e_commerce.service;
+
+import com.example.e_commerce.dtos.CreateCategoryRequestDto;
+import com.example.e_commerce.repository.CategoryRepository;
+import com.example.e_commerce.schema.Category;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class CategoryService {
+
+    private final CategoryRepository categoryRepository;
+
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
+    }
+
+    public Category getCategoryById(Long id) {
+        return categoryRepository.findById(id).orElse(null);
+    }
+
+    public Category createCategory(CreateCategoryRequestDto createCategoryRequestDto) {
+
+        Category category = Category.builder()
+                .name(createCategoryRequestDto.getName())
+                .build();
+
+        return categoryRepository.save(category);
+    }
+}
