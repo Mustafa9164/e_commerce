@@ -40,7 +40,7 @@ public class ProductService {
 
     public Product createProduct(@RequestBody CreateProductRequestDto createProductRequestDto) {
 
-  /*      Category category = categoryService.getCategoryById(createProductRequestDto.getCategoryId());*/
+        Category category = categoryService.getCategoryById(createProductRequestDto.getCategoryId());
 
         Product product = Product.builder()
                 .title(createProductRequestDto.getTitle())
@@ -49,7 +49,7 @@ public class ProductService {
                 .quantity(createProductRequestDto.getQuantity())
                 .imageUrl(createProductRequestDto.getImageUrl())
                 .rating(createProductRequestDto.getRating())
-                /*.category(category)*/
+                .category(category)
                 .build();
 
         return productRepository.save(product);

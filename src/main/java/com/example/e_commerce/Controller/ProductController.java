@@ -2,6 +2,7 @@ package com.example.e_commerce.Controller;
 
 import com.example.e_commerce.dtos.CreateProductRequestDto;
 import com.example.e_commerce.dtos.GetProductResponseDto;
+import com.example.e_commerce.dtos.GetProductWithDetailsResponseDto;
 import com.example.e_commerce.schema.Product;
 import com.example.e_commerce.service.ProductService;
 import lombok.RequiredArgsConstructor;
@@ -25,10 +26,21 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
+    public ResponseEntity<GetProductWithDetailsResponseDto> getProductById(@PathVariable Long id) {
         Product product = productService.getProductById(id);
-        return new ResponseEntity<>(product, HttpStatus.OK);
+
+        GetProductWithDetailsResponseDto response = GetProductWithDetailsResponseDto.builder()
+                .title(product.getTitle())
+                .description(product.getDescription())
+                .price(product.getPrice())
+                .quantity(product.getQuantity())
+                .imageUrl(product.getImageUrl())
+                .rating(product.getRating())
+                .category(product.getCategory().getName())
+                .build();
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
 
     @PostMapping
     public ResponseEntity<Product> createProduct(@RequestBody CreateProductRequestDto productRequest) {

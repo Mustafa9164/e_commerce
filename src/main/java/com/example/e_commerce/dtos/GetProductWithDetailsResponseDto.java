@@ -1,4 +1,15 @@
 package com.example.e_commerce.dtos;
 
-public class GetProductWithDetailsResponseDto {
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@SuperBuilder
+public class GetProductWithDetailsResponseDto extends GetProductResponseDto {
+    private String category;
 }
