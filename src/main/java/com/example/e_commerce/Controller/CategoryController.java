@@ -3,7 +3,9 @@ package com.example.e_commerce.Controller;
 import com.example.e_commerce.dtos.CreateCategoryRequestDto;
 import com.example.e_commerce.schema.Category;
 import com.example.e_commerce.service.CategoryService;
+import com.example.e_commerce.util.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,27 +20,26 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @GetMapping
-    public ResponseEntity<List<Category>> getAllCategories() {
+    public ResponseEntity<ApiResponse<List<Category>>> getAllCategories() {
         List<Category> allCategories = categoryService.getAllCategories();
-        return ResponseEntity.ok(allCategories);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.sucess("Categories retrieved successfully", allCategories));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Category> getCategoryById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Category>> getCategoryById(@PathVariable Long id) {
         Category category = categoryService.getCategoryById(id);
-        return ResponseEntity.ok(category);
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.sucess("Category retrieved successfully", category));
     }
 
     @PostMapping
-
-    public ResponseEntity<Category> createCategory(@RequestBody CreateCategoryRequestDto category) {
+    public ResponseEntity<ApiResponse<Category>> createCategory(@RequestBody CreateCategoryRequestDto category) {
         Category createdCategory = categoryService.createCategory(category);
-        return ResponseEntity.ok(createdCategory);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.sucess("Category created successfully", createdCategory));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteCategory(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteCategory(@PathVariable Long id) {
         categoryService.deleteCategory(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.sucess("Category deleted successfully", null));
     }
 }
