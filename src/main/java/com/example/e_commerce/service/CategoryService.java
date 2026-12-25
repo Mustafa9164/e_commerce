@@ -1,6 +1,7 @@
 package com.example.e_commerce.service;
 
 import com.example.e_commerce.dtos.CreateCategoryRequestDto;
+import com.example.e_commerce.exceptions.ResourceNotFoundException;
 import com.example.e_commerce.repository.CategoryRepository;
 import com.example.e_commerce.schema.Category;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +20,7 @@ public class CategoryService {
     }
 
     public Category getCategoryById(Long id) {
-        return categoryRepository.findById(id).orElse(null);
+        return categoryRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + id));
     }
 
     public Category createCategory(CreateCategoryRequestDto createCategoryRequestDto) {
